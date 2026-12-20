@@ -1,7 +1,7 @@
 namespace ipc_mutex;
 
 import std;
-import .internal.core;
+import .internal.ipc_mutex_core;
 
 struct ProcMutex {
     owner_pid:  i64  = 0,
@@ -23,7 +23,7 @@ fn mutex_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn acquire_lock(m: ProcMutex&, caller_pid: i64) -> LockResult {
-    if !core::pid_valid(caller_pid) {
+    if !ipc_mutex_core::pid_valid(caller_pid) {
         return LockResult { ok: false, rc: 1, owner: m.owner_pid, .. };
     }
     if m.owner_pid != 0 && !m.owner_dead {

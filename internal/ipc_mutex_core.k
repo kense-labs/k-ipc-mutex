@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_mutex_core;
 
 import std;
 
