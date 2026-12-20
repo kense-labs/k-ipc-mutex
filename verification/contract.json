@@ -1,0 +1,8 @@
+{
+  "scope": "命名跨进程健壮互斥锁，检测持有者异常退出（owner_dead）并支持安全恢复接管，禁止非持有者或重入窃锁。",
+  "domain": "当前持有者 PID、死亡标记与请求进程 PID 组合共 36 组跨进程加锁校验。",
+  "mutant": [
+    "    if m.owner_pid != 0 && !m.owner_dead {",
+    "    if m.owner_pid != 0 {"
+  ]
+}
