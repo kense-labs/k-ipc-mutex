@@ -16,13 +16,13 @@ struct LockResult {
     owner:     i64  = 0,
 }
 
-fn mutex_diagnostic(rc: i64) -> const u8[:] {
+inline fn mutex_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid caller pid"; }
     return "mutex currently held by live peer process";
 }
 
-fn acquire_lock(m: ProcMutex&, caller_pid: i64) -> LockResult {
+inline fn acquire_lock(m: ProcMutex&, caller_pid: i64) -> LockResult {
     if !ipc_mutex_core::pid_valid(caller_pid) {
         return LockResult { ok: false, rc: 1, owner: m.owner_pid, .. };
     }
